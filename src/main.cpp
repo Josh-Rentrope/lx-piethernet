@@ -29,6 +29,10 @@ int main( int argc, const char** argv ) {
   std::string IPaddress = findIP(0, true);
   //The IP of connect to the eth0 interface
   std::string OtherIP = findOtherIP(true);
+  if(OtherIP.substr(0,1) == "a"){//This is the start of our error message
+   std::cout << "Known IP address 169.254.186.10 being used" << std::endl;
+   OtherIP = "169.254.186.10";
+  }
   //string processing
   char *cstr = new char[OtherIP.length() + 1];
   strcpy(cstr, OtherIP.c_str());

@@ -48,7 +48,11 @@ std::string findIP(int mode = 0, bool verbose = false){
 
 ///Finding the other IP with arp
 std::string findOtherIP(bool verbose = false){
-  FILE *lsofFile_p = popen("arp -a -i eth0", "r");
+  FILE *lsofFile_p;
+  //We need some way to ping 
+  //FILE *lsofFile_p = popen( "nmap -T5 -sP 192.168.0-255.0-255/24","r" );
+  //pclose( lsofFile_p);
+  lsofFile_p = popen("arp -a -i eth0", "r");
 
   if (!lsofFile_p)
   {
