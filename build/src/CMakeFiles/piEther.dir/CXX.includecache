@@ -7,6 +7,14 @@
 #IncludeRegexTransform: 
 
 /home/pi/git/piEthernet/src/functions.h
+opencv2/opencv.hpp
+/home/pi/git/piEthernet/src/opencv2/opencv.hpp
+opencv2/objdetect/objdetect.hpp
+-
+opencv2/highgui/highgui.hpp
+-
+opencv2/imgproc/imgproc.hpp
+-
 iostream
 -
 sys/socket.h
@@ -29,6 +37,8 @@ opencv2/highgui/highgui.hpp
 -
 opencv2/imgproc/imgproc.hpp
 -
+opencv2/opencv.hpp
+/home/pi/git/piEthernet/src/opencv2/opencv.hpp
 iostream
 -
 queue

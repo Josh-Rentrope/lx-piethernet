@@ -3,9 +3,14 @@
 * These are a list of auxiliary functions for the communications
 * findIP: finds the IP address on a specific interface. (0 for wlan0, 1 for eth0)
 * findOtherIP: finds the IP address on the other Pi, will filter out "local" wifi (e.g. starts with "192.")
-*
+* sendImage: sends the image over a file descriptor
 *
 */
+
+#include "opencv2/opencv.hpp"
+#include <opencv2/objdetect/objdetect.hpp>
+#include <opencv2/highgui/highgui.hpp>
+#include <opencv2/imgproc/imgproc.hpp>
 
 #include <iostream>
 #include <sys/socket.h> 
@@ -63,4 +68,37 @@ std::string findOtherIP(bool verbose = false){
   pclose(lsofFile_p);
   return (ipString.substr(start,length));
 
+}
+
+int getConnection(char *serverIP, int serverPort)
+{
+	 int         sokt;
+    //char*       serverIP;
+    //int         serverPort;
+
+    struct  sockaddr_in serverAddr;
+    socklen_t           addrLen = sizeof(struct sockaddr_in);
+    if ((sokt = socket(PF_INET, SOCK_STREAM, 0)) < 0) {
+        std::cerr << "socket() failed" << std::endl;
+    }
+    serverAddr.sin_family = PF_INET;
+    serverAddr.sin_addr.s_addr = inet_addr(serverIP);
+    serverAddr.sin_port = htons(serverPort);
+
+    if (connect(sokt, (sockaddr*)&serverAddr, addrLen) < 0) {
+        std::cerr << "connect() failed!" << std::endl;
+    }
+//    close(sokt);
+    return sokt;
+}
+
+void sendImage(int openSocket, cv::Mat frame){
+//    cv::Mat frameGray;
+//    cvtColor(frame, frameGray, CV_BGR2GRAY);
+
+    int frameSize = frame.total() * frame.elemSize();
+    int bytes = send(openSocket,frame.data,frameSize,0);
+    std::cout << bytes <<"," << frameSize << std::endl;
+
+    return;
 }
