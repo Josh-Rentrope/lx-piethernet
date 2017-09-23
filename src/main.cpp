@@ -30,6 +30,10 @@
 int capDev = 0;
 int main( int argc, const char** argv ) {
   int mode = 0;
+  int piInt;
+  int * piSocket = &piInt;
+  int LXInt;
+  int * LXSocket = &LXInt;
 
   if (argc>1){
     if (!strcmp(argv[1], "-t")){
@@ -69,25 +73,27 @@ int main( int argc, const char** argv ) {
    close(socketOpen);
   }
   else if(mode == 1){
-   std::cout << "Hello";
-   int * piSocket;
-   int * hostSocket;
+   //std::cout << "Hello";
    *piSocket = -1;
-//   *hostSocket = -1;
-
    setupListener(5010,piSocket);
+   *LXSocket = -1;
+   std::thread second (setupListener, 5011, LXSocket);
 
-    cv::Mat img;
-    img = cv::Mat::zeros(480 , 640, CV_8UC1);    
-    int imgSize = img.total() * img.elemSize();
-    uchar *iptr = img.data;
-    int bytes = 0;
-    if ((bytes = recv(*piSocket, iptr , imgSize , MSG_WAITALL)) == -1) {
-            std::cerr << "recv failed, received bytes = " << bytes << std::endl;
-			usleep(1000000);
-        }
-        //cv::imshow("CV Video Client", img); 
-      std::cout << "image received" << std::endl;
+   while(1){
+      cv::Mat img;
+      img = cv::Mat::zeros(480 , 640, CV_8UC1);    
+      int imgSize = img.total() * img.elemSize();
+      uchar *iptr = img.data;
+      int bytes = 0;
+      if ((bytes = recv(*piSocket, iptr , imgSize , MSG_WAITALL)) == -1) {
+           std::cerr << "recv failed, received bytes = " << bytes << std::endl;
+	   usleep(1000000);
+       }
+       //cv::imshow("CV Video Client", img); 
+      if(*LXSocket <0 && bytes > 0){
+       std::cout << bytes <<" " << *LXSocket <<"image received but not sent" << std::endl;
+      }
+    }
   }else if(mode == 2){
    std::cout << "Stub ere" << std::endl;
   }
