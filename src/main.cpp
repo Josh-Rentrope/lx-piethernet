@@ -13,39 +13,83 @@
 #include <net/if.h>
 #include <unistd.h> 
 #include <string.h>
+#include <thread>   
 
 #include "functions.h"
 
 /**
  * @function main
+ * This function will broker to the other functions defined in functions.h as needed
+ * Two main modes for this code: Sender and Transmitter
+ * Sender just connects to the other pi and sends the cam data
+ * The transmitter will wait to read data on an incoming port before sending data to a seperately connected host
+ * If there is no host connected to the transmitter, the transmitter will just destroy the buffer
  */
 
 
 int capDev = 0;
-
 int main( int argc, const char** argv ) {
-  cv::Mat frame;
-  //This Pi's IP
-  std::string IPaddress = findIP(0, true);
-  //The IP of connect to the eth0 interface
-  std::string OtherIP = findOtherIP(true);
-  if(OtherIP.substr(0,1) == "a"){//This is the start of our error message
-   std::cout << "Known IP address 169.254.186.10 being used" << std::endl;
-   OtherIP = "169.254.186.10";
+  int mode = 0;
+
+  if (argc>1){
+    if (!strcmp(argv[1], "-t")){
+     mode = 1;
+     std::cout << "Starting in transmitter mode\nListening on port 5010 for Pi and 5011 for host" << std::endl;
+    }
+    if (!strcmp(argv[1], "-h")){
+     mode = 2;
+     std::cout << "Starting in host mode\nSending Request to 5011 on potential transmitters" << std::endl;
+    }
+  }else{
+    std::cout << "Starting in sender mode (use argument -t/-h to start in transmitter/host mode)\nSending to port 5010\n";
   }
-  //string processing
-  char *cstr = new char[OtherIP.length() + 1];
-  strcpy(cstr, OtherIP.c_str());
-  //Open the socket and return the file descriptor
-  int socketOpen = getConnection(cstr, 5010);
-  delete(cstr); //useless string now
-  //test
-  //send(socketOpen, "Hello\n", 6, 0);
-  cv::VideoCapture cap(capDev);
-  cv::Mat img;
-  cap >> img;
-  std::cout << cap.isOpened() << std::endl;
-  sendImage(socketOpen,img);
-  close(socketOpen);
+
+
+  cv::Mat frame;
+  if(mode == 0){ //Sender Mode
+   //This Pi's IP
+   std::string IPaddress = findIP(0, true);
+   //The IP of connect to the eth0 interface
+   std::string OtherIP = findOtherIP(true);
+   if(OtherIP.substr(0,1) == "a"){//This is the start of our error message
+    std::cout << "Known IP address 169.254.186.10 being used" << std::endl;
+    OtherIP = "169.254.186.10";
+   }
+   //string processing
+   char *cstr = new char[OtherIP.length() + 1];
+   strcpy(cstr, OtherIP.c_str());
+   //Open the socket and return the file descriptor
+   int socketOpen = getConnection(cstr, 5010);
+   delete(cstr); //useless string now
+   cv::VideoCapture cap(capDev);
+   cv::Mat img;
+   cap >> img;
+   std::cout << cap.isOpened() << std::endl;
+   sendImage(socketOpen,img);
+   close(socketOpen);
+  }
+  else if(mode == 1){
+   std::cout << "Hello";
+   int * piSocket;
+   int * hostSocket;
+   *piSocket = -1;
+//   *hostSocket = -1;
+
+   setupListener(5010,piSocket);
+
+    cv::Mat img;
+    img = cv::Mat::zeros(480 , 640, CV_8UC1);    
+    int imgSize = img.total() * img.elemSize();
+    uchar *iptr = img.data;
+    int bytes = 0;
+    if ((bytes = recv(*piSocket, iptr , imgSize , MSG_WAITALL)) == -1) {
+            std::cerr << "recv failed, received bytes = " << bytes << std::endl;
+			usleep(1000000);
+        }
+        //cv::imshow("CV Video Client", img); 
+      std::cout << "image received" << std::endl;
+  }else if(mode == 2){
+   std::cout << "Stub ere" << std::endl;
+  }
   return 0;
 }

@@ -20,6 +20,12 @@
 #include <unistd.h> 
 #include <string.h>
 
+//Declarations
+void transmit(int* socketD, cv::Mat frame);
+void transmit(int* socketD, std::string frame);
+
+
+
 ///Finding this IP for whatever reason, specify the interface
 std::string findIP(int mode = 0, bool verbose = false){
   FILE *lsofFile_p ;
@@ -106,3 +112,57 @@ void sendImage(int openSocket, cv::Mat frame){
 
     return;
 }
+
+void transmitter(int* socketD, cv::Mat frame){
+    int frameSize = frame.total() * frame.elemSize();
+
+    if(*socketD>=0){
+      send(*socketD,frame.data,frameSize,0);
+    }
+}
+
+void transmitter(int* socketD, std::string frame){
+   if(*socketD>=0){
+     send(*socketD,frame.c_str(),frame.length(),0);
+   }
+}
+
+int setupListener(int portNumber, int* socketD){
+            int         localSocket,
+                        remoteSocket,
+                        port = portNumber;                               
+
+    struct  sockaddr_in localAddr,
+                        remoteAddr;
+    int addrLen = sizeof(struct sockaddr_in);
+
+       
+    //if (argc == 2) port = atoi(argv[1]);
+    ///Socket Definitions
+    localSocket = socket(AF_INET , SOCK_STREAM , 0);
+    if (localSocket == -1){
+         perror("socket() call failed!!");
+    }    
+
+    localAddr.sin_family = AF_INET;
+    localAddr.sin_addr.s_addr = INADDR_ANY;
+    localAddr.sin_port = htons( port );
+
+    if( bind(localSocket,(struct sockaddr *)&localAddr , sizeof(localAddr)) < 0) {
+         perror("Can't bind() socket");
+    }
+    
+    ///Listening
+    listen(localSocket , 3);
+    
+    std::cout <<  "Waiting for connections...\n"
+              <<  "Server Port:" << port << std::endl;
+    *socketD = accept(localSocket, (struct sockaddr *)&remoteAddr, (socklen_t*)&addrLen);  
+    if (*socketD < 0) {
+       perror("accept failed!");
+       exit(1);
+    } 
+    std::cout << "Connection accepted" << std::endl;
+}
+
+
