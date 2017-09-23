@@ -81,7 +81,7 @@ int main( int argc, const char** argv ) {
 
    while(1){
       cv::Mat img;
-      img = cv::Mat::zeros(480 , 640, CV_8UC1);    
+      img = cv::Mat::zeros(480 , 640, CV_8UC3);    
       int imgSize = img.total() * img.elemSize();
       uchar *iptr = img.data;
       int bytes = 0;
