@@ -4,7 +4,7 @@ set(CMAKE_DEPENDS_LANGUAGES
   )
 # The set of files for implicit dependencies of each language:
 set(CMAKE_DEPENDS_CHECK_CXX
-  "/home/pi/git/piethernet/src/main.cpp" "/home/pi/git/piethernet/build/src/CMakeFiles/piEther.dir/main.cpp.o"
+  "/home/josh/GitRepos/piethernet/src/main.cpp" "/home/josh/GitRepos/piethernet/build/src/CMakeFiles/piEther.dir/main.cpp.o"
   )
 set(CMAKE_CXX_COMPILER_ID "GNU")
 

@@ -1,4 +1,4 @@
-# Install script for directory: /home/pi/git/piethernet/src
+# Install script for directory: /home/josh/GitRepos/piethernet/src
 
 # Set the install prefix
 if(NOT DEFINED CMAKE_INSTALL_PREFIX)
