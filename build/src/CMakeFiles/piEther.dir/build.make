@@ -43,10 +43,10 @@ RM = /usr/bin/cmake -E remove -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = /home/pi/git/piEthernet
+CMAKE_SOURCE_DIR = /home/pi/git/piethernet
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = /home/pi/git/piEthernet/build
+CMAKE_BINARY_DIR = /home/pi/git/piethernet/build
 
 # Include any dependencies generated for this target.
 include src/CMakeFiles/piEther.dir/depend.make
@@ -59,16 +59,16 @@ include src/CMakeFiles/piEther.dir/flags.make
 
 src/CMakeFiles/piEther.dir/main.cpp.o: src/CMakeFiles/piEther.dir/flags.make
 src/CMakeFiles/piEther.dir/main.cpp.o: ../src/main.cpp
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/pi/git/piEthernet/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object src/CMakeFiles/piEther.dir/main.cpp.o"
-	cd /home/pi/git/piEthernet/build/src && /usr/bin/c++   $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -o CMakeFiles/piEther.dir/main.cpp.o -c /home/pi/git/piEthernet/src/main.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/pi/git/piethernet/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object src/CMakeFiles/piEther.dir/main.cpp.o"
+	cd /home/pi/git/piethernet/build/src && /usr/bin/c++   $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -o CMakeFiles/piEther.dir/main.cpp.o -c /home/pi/git/piethernet/src/main.cpp
 
 src/CMakeFiles/piEther.dir/main.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing CXX source to CMakeFiles/piEther.dir/main.cpp.i"
-	cd /home/pi/git/piEthernet/build/src && /usr/bin/c++  $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/pi/git/piEthernet/src/main.cpp > CMakeFiles/piEther.dir/main.cpp.i
+	cd /home/pi/git/piethernet/build/src && /usr/bin/c++  $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/pi/git/piethernet/src/main.cpp > CMakeFiles/piEther.dir/main.cpp.i
 
 src/CMakeFiles/piEther.dir/main.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling CXX source to assembly CMakeFiles/piEther.dir/main.cpp.s"
-	cd /home/pi/git/piEthernet/build/src && /usr/bin/c++  $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/pi/git/piEthernet/src/main.cpp -o CMakeFiles/piEther.dir/main.cpp.s
+	cd /home/pi/git/piethernet/build/src && /usr/bin/c++  $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/pi/git/piethernet/src/main.cpp -o CMakeFiles/piEther.dir/main.cpp.s
 
 src/CMakeFiles/piEther.dir/main.cpp.o.requires:
 
@@ -90,27 +90,25 @@ piEther_EXTERNAL_OBJECTS =
 
 bin/piEther: src/CMakeFiles/piEther.dir/main.cpp.o
 bin/piEther: src/CMakeFiles/piEther.dir/build.make
-bin/piEther: /usr/lib/arm-linux-gnueabihf/libopencv_videostab.so.2.4.9
-bin/piEther: /usr/lib/arm-linux-gnueabihf/libopencv_ts.so.2.4.9
-bin/piEther: /usr/lib/arm-linux-gnueabihf/libopencv_superres.so.2.4.9
-bin/piEther: /usr/lib/arm-linux-gnueabihf/libopencv_stitching.so.2.4.9
-bin/piEther: /usr/lib/arm-linux-gnueabihf/libopencv_ocl.so.2.4.9
-bin/piEther: /usr/lib/arm-linux-gnueabihf/libopencv_gpu.so.2.4.9
-bin/piEther: /usr/lib/arm-linux-gnueabihf/libopencv_contrib.so.2.4.9
-bin/piEther: /usr/lib/arm-linux-gnueabihf/libopencv_photo.so.2.4.9
-bin/piEther: /usr/lib/arm-linux-gnueabihf/libopencv_legacy.so.2.4.9
-bin/piEther: /usr/lib/arm-linux-gnueabihf/libopencv_video.so.2.4.9
-bin/piEther: /usr/lib/arm-linux-gnueabihf/libopencv_objdetect.so.2.4.9
-bin/piEther: /usr/lib/arm-linux-gnueabihf/libopencv_ml.so.2.4.9
-bin/piEther: /usr/lib/arm-linux-gnueabihf/libopencv_calib3d.so.2.4.9
-bin/piEther: /usr/lib/arm-linux-gnueabihf/libopencv_features2d.so.2.4.9
-bin/piEther: /usr/lib/arm-linux-gnueabihf/libopencv_highgui.so.2.4.9
-bin/piEther: /usr/lib/arm-linux-gnueabihf/libopencv_imgproc.so.2.4.9
-bin/piEther: /usr/lib/arm-linux-gnueabihf/libopencv_flann.so.2.4.9
-bin/piEther: /usr/lib/arm-linux-gnueabihf/libopencv_core.so.2.4.9
+bin/piEther: /usr/local/lib/libopencv_videostab.so.3.1.0
+bin/piEther: /usr/local/lib/libopencv_superres.so.3.1.0
+bin/piEther: /usr/local/lib/libopencv_stitching.so.3.1.0
+bin/piEther: /usr/local/lib/libopencv_shape.so.3.1.0
+bin/piEther: /usr/local/lib/libopencv_photo.so.3.1.0
+bin/piEther: /usr/local/lib/libopencv_objdetect.so.3.1.0
+bin/piEther: /usr/local/lib/libopencv_calib3d.so.3.1.0
+bin/piEther: /usr/local/lib/libopencv_features2d.so.3.1.0
+bin/piEther: /usr/local/lib/libopencv_ml.so.3.1.0
+bin/piEther: /usr/local/lib/libopencv_highgui.so.3.1.0
+bin/piEther: /usr/local/lib/libopencv_videoio.so.3.1.0
+bin/piEther: /usr/local/lib/libopencv_imgcodecs.so.3.1.0
+bin/piEther: /usr/local/lib/libopencv_flann.so.3.1.0
+bin/piEther: /usr/local/lib/libopencv_video.so.3.1.0
+bin/piEther: /usr/local/lib/libopencv_imgproc.so.3.1.0
+bin/piEther: /usr/local/lib/libopencv_core.so.3.1.0
 bin/piEther: src/CMakeFiles/piEther.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --bold --progress-dir=/home/pi/git/piEthernet/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Linking CXX executable ../bin/piEther"
-	cd /home/pi/git/piEthernet/build/src && $(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/piEther.dir/link.txt --verbose=$(VERBOSE)
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --bold --progress-dir=/home/pi/git/piethernet/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Linking CXX executable ../bin/piEther"
+	cd /home/pi/git/piethernet/build/src && $(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/piEther.dir/link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.
 src/CMakeFiles/piEther.dir/build: bin/piEther
@@ -122,10 +120,10 @@ src/CMakeFiles/piEther.dir/requires: src/CMakeFiles/piEther.dir/main.cpp.o.requi
 .PHONY : src/CMakeFiles/piEther.dir/requires
 
 src/CMakeFiles/piEther.dir/clean:
-	cd /home/pi/git/piEthernet/build/src && $(CMAKE_COMMAND) -P CMakeFiles/piEther.dir/cmake_clean.cmake
+	cd /home/pi/git/piethernet/build/src && $(CMAKE_COMMAND) -P CMakeFiles/piEther.dir/cmake_clean.cmake
 .PHONY : src/CMakeFiles/piEther.dir/clean
 
 src/CMakeFiles/piEther.dir/depend:
-	cd /home/pi/git/piEthernet/build && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /home/pi/git/piEthernet /home/pi/git/piEthernet/src /home/pi/git/piEthernet/build /home/pi/git/piEthernet/build/src /home/pi/git/piEthernet/build/src/CMakeFiles/piEther.dir/DependInfo.cmake --color=$(COLOR)
+	cd /home/pi/git/piethernet/build && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /home/pi/git/piethernet /home/pi/git/piethernet/src /home/pi/git/piethernet/build /home/pi/git/piethernet/build/src /home/pi/git/piethernet/build/src/CMakeFiles/piEther.dir/DependInfo.cmake --color=$(COLOR)
 .PHONY : src/CMakeFiles/piEther.dir/depend
 

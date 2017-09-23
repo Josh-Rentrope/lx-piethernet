@@ -48,10 +48,10 @@ RM = /usr/bin/cmake -E remove -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = /home/pi/git/piEthernet
+CMAKE_SOURCE_DIR = /home/pi/git/piethernet
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = /home/pi/git/piEthernet/build
+CMAKE_BINARY_DIR = /home/pi/git/piethernet/build
 
 #=============================================================================
 # Targets provided globally by CMake.
@@ -80,14 +80,14 @@ rebuild_cache/fast: rebuild_cache
 
 # The main all target
 all: cmake_check_build_system
-	cd /home/pi/git/piEthernet/build && $(CMAKE_COMMAND) -E cmake_progress_start /home/pi/git/piEthernet/build/CMakeFiles /home/pi/git/piEthernet/build/src/CMakeFiles/progress.marks
-	cd /home/pi/git/piEthernet/build && $(MAKE) -f CMakeFiles/Makefile2 src/all
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/pi/git/piEthernet/build/CMakeFiles 0
+	cd /home/pi/git/piethernet/build && $(CMAKE_COMMAND) -E cmake_progress_start /home/pi/git/piethernet/build/CMakeFiles /home/pi/git/piethernet/build/src/CMakeFiles/progress.marks
+	cd /home/pi/git/piethernet/build && $(MAKE) -f CMakeFiles/Makefile2 src/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/pi/git/piethernet/build/CMakeFiles 0
 .PHONY : all
 
 # The main clean target
 clean:
-	cd /home/pi/git/piEthernet/build && $(MAKE) -f CMakeFiles/Makefile2 src/clean
+	cd /home/pi/git/piethernet/build && $(MAKE) -f CMakeFiles/Makefile2 src/clean
 .PHONY : clean
 
 # The main clean target
@@ -97,22 +97,22 @@ clean/fast: clean
 
 # Prepare targets for installation.
 preinstall: all
-	cd /home/pi/git/piEthernet/build && $(MAKE) -f CMakeFiles/Makefile2 src/preinstall
+	cd /home/pi/git/piethernet/build && $(MAKE) -f CMakeFiles/Makefile2 src/preinstall
 .PHONY : preinstall
 
 # Prepare targets for installation.
 preinstall/fast:
-	cd /home/pi/git/piEthernet/build && $(MAKE) -f CMakeFiles/Makefile2 src/preinstall
+	cd /home/pi/git/piethernet/build && $(MAKE) -f CMakeFiles/Makefile2 src/preinstall
 .PHONY : preinstall/fast
 
 # clear depends
 depend:
-	cd /home/pi/git/piEthernet/build && $(CMAKE_COMMAND) -H$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR) --check-build-system CMakeFiles/Makefile.cmake 1
+	cd /home/pi/git/piethernet/build && $(CMAKE_COMMAND) -H$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR) --check-build-system CMakeFiles/Makefile.cmake 1
 .PHONY : depend
 
 # Convenience name for target.
 src/CMakeFiles/piEther.dir/rule:
-	cd /home/pi/git/piEthernet/build && $(MAKE) -f CMakeFiles/Makefile2 src/CMakeFiles/piEther.dir/rule
+	cd /home/pi/git/piethernet/build && $(MAKE) -f CMakeFiles/Makefile2 src/CMakeFiles/piEther.dir/rule
 .PHONY : src/CMakeFiles/piEther.dir/rule
 
 # Convenience name for target.
@@ -122,7 +122,7 @@ piEther: src/CMakeFiles/piEther.dir/rule
 
 # fast build rule for target.
 piEther/fast:
-	cd /home/pi/git/piEthernet/build && $(MAKE) -f src/CMakeFiles/piEther.dir/build.make src/CMakeFiles/piEther.dir/build
+	cd /home/pi/git/piethernet/build && $(MAKE) -f src/CMakeFiles/piEther.dir/build.make src/CMakeFiles/piEther.dir/build
 .PHONY : piEther/fast
 
 main.o: main.cpp.o
@@ -131,7 +131,7 @@ main.o: main.cpp.o
 
 # target to build an object file
 main.cpp.o:
-	cd /home/pi/git/piEthernet/build && $(MAKE) -f src/CMakeFiles/piEther.dir/build.make src/CMakeFiles/piEther.dir/main.cpp.o
+	cd /home/pi/git/piethernet/build && $(MAKE) -f src/CMakeFiles/piEther.dir/build.make src/CMakeFiles/piEther.dir/main.cpp.o
 .PHONY : main.cpp.o
 
 main.i: main.cpp.i
@@ -140,7 +140,7 @@ main.i: main.cpp.i
 
 # target to preprocess a source file
 main.cpp.i:
-	cd /home/pi/git/piEthernet/build && $(MAKE) -f src/CMakeFiles/piEther.dir/build.make src/CMakeFiles/piEther.dir/main.cpp.i
+	cd /home/pi/git/piethernet/build && $(MAKE) -f src/CMakeFiles/piEther.dir/build.make src/CMakeFiles/piEther.dir/main.cpp.i
 .PHONY : main.cpp.i
 
 main.s: main.cpp.s
@@ -149,7 +149,7 @@ main.s: main.cpp.s
 
 # target to generate assembly for a file
 main.cpp.s:
-	cd /home/pi/git/piEthernet/build && $(MAKE) -f src/CMakeFiles/piEther.dir/build.make src/CMakeFiles/piEther.dir/main.cpp.s
+	cd /home/pi/git/piethernet/build && $(MAKE) -f src/CMakeFiles/piEther.dir/build.make src/CMakeFiles/piEther.dir/main.cpp.s
 .PHONY : main.cpp.s
 
 # Help Target
@@ -175,6 +175,6 @@ help:
 # No rule that depends on this can have commands that come from listfiles
 # because they might be regenerated.
 cmake_check_build_system:
-	cd /home/pi/git/piEthernet/build && $(CMAKE_COMMAND) -H$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR) --check-build-system CMakeFiles/Makefile.cmake 0
+	cd /home/pi/git/piethernet/build && $(CMAKE_COMMAND) -H$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR) --check-build-system CMakeFiles/Makefile.cmake 0
 .PHONY : cmake_check_build_system
 

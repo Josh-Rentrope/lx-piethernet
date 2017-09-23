@@ -1,5 +1,5 @@
-/home/pi/git/piEthernet/build/CMakeFiles/edit_cache.dir
-/home/pi/git/piEthernet/build/CMakeFiles/rebuild_cache.dir
-/home/pi/git/piEthernet/build/src/CMakeFiles/edit_cache.dir
-/home/pi/git/piEthernet/build/src/CMakeFiles/rebuild_cache.dir
-/home/pi/git/piEthernet/build/src/CMakeFiles/piEther.dir
+/home/pi/git/piethernet/build/CMakeFiles/edit_cache.dir
+/home/pi/git/piethernet/build/CMakeFiles/rebuild_cache.dir
+/home/pi/git/piethernet/build/src/CMakeFiles/edit_cache.dir
+/home/pi/git/piethernet/build/src/CMakeFiles/rebuild_cache.dir
+/home/pi/git/piethernet/build/src/CMakeFiles/piEther.dir
