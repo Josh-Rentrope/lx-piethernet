@@ -1,0 +1,8 @@
+Making a Ethernet Communicator
+This will be deleted later
+
+# What is? #
+This is basically a repo that searches for IP address on an ethernet device and can transmit it to a connected host.
+There are three main parts: Sender, Transmitter, and Host; All three are compiled on the executable
+
+## How to Extend ##
