@@ -75,7 +75,7 @@ int main( int argc, const char** argv ) {
   else if(mode == 1){
    //std::cout << "Hello";
    *piSocket = -1;
-   setupListener(5010,piSocket);
+   int lcSocket = setupListener(5010,piSocket);
    *LXSocket = -1;
    std::thread second (setupListener, 5011, LXSocket);
 
@@ -92,6 +92,12 @@ int main( int argc, const char** argv ) {
        //cv::imshow("CV Video Client", img); 
       if(*LXSocket <0 && bytes > 0){
        std::cout << bytes <<" " << *LXSocket <<"image received but not sent" << std::endl;
+      }
+      if(bytes <= 0 ){
+         close(*piSocket);
+         close(lcSocket);
+         *piSocket = -1;
+         lcSocket = setupListener(5010,piSocket);
       }
     }
   }else if(mode == 2){

@@ -140,6 +140,9 @@ int setupListener(int portNumber, int* socketD){
     //if (argc == 2) port = atoi(argv[1]);
     ///Socket Definitions
     localSocket = socket(AF_INET , SOCK_STREAM , 0);
+    int option = 1;
+    setsockopt(localSocket, SOL_SOCKET, SO_REUSEADDR, &option, sizeof(option));
+
     if (localSocket == -1){
          perror("socket() call failed!!");
     }    
@@ -163,6 +166,7 @@ int setupListener(int portNumber, int* socketD){
        exit(1);
     } 
     std::cout << "Connection accepted" << std::endl;
+    return localSocket;
 }
 
 
