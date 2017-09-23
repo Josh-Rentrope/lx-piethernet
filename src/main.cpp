@@ -92,7 +92,9 @@ int main( int argc, const char** argv ) {
        //cv::imshow("CV Video Client", img); 
       if(*LXSocket <0 && bytes > 0){
        std::cout << bytes <<" " << *LXSocket <<"image received but not sent" << std::endl;
-      }
+      }else if(bytes > 0){
+		  sendImage(*LXSocket,img);
+	  }
       if(bytes <= 0 ){
          close(*piSocket);
          close(lcSocket);
@@ -101,7 +103,34 @@ int main( int argc, const char** argv ) {
       }
     }
   }else if(mode == 2){
-   std::cout << "Stub ere" << std::endl;
+   ///Right now it's Hard Coded, but it will discover it from the site or other methods
+   std::string IPAddress = "192.168.1.130";
+   char *cstr = new char[IPAddress.length() + 1];
+   strcpy(cstr, IPAddress.c_str());
+   //Open the socket and return the file descriptor, 5011 for the Transmitter
+   int socketOpen = getConnection(cstr, 5011);
+   delete(cstr); //useless string now
+   while(1){
+      cv::Mat img;
+      img = cv::Mat::zeros(480 , 640, CV_8UC3);    
+      int imgSize = img.total() * img.elemSize();
+      uchar *iptr = img.data;
+      int bytes = 0;
+      if ((bytes = recv(socketOpen, iptr , imgSize , MSG_WAITALL)) == -1) {
+           std::cerr << "recv failed, received bytes = " << bytes << std::endl;
+	   usleep(1000000);
+       }
+       //cv::imshow("CV Video Client", img); 
+      if(socketOpen >=0 && bytes > 0){
+       std::cout << bytes <<" " <<"image received" << std::endl;
+		  cv::imshow("This is It",img);
+		cv::waitKey(1);
+      }
+      if(bytes <= 0 ){
+         
+      }
+    }
+   
   }
   return 0;
 }

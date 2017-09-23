@@ -1,4 +1,5 @@
 PROJECT( piEther )
+set(CUDA_USE_STATIC_CUDA_RUNTIME OFF)
 FIND_PACKAGE( OpenCV REQUIRED )
 find_package(Threads)
 cmake_minimum_required(VERSION 2.8)

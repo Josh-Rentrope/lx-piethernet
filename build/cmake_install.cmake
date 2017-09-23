@@ -1,4 +1,4 @@
-# Install script for directory: /home/pi/git/piethernet
+# Install script for directory: /home/josh/GitRepos/piethernet
 
 # Set the install prefix
 if(NOT DEFINED CMAKE_INSTALL_PREFIX)
@@ -34,7 +34,7 @@ endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for each subdirectory.
-  include("/home/pi/git/piethernet/build/src/cmake_install.cmake")
+  include("/home/josh/GitRepos/piethernet/build/src/cmake_install.cmake")
 
 endif()
 
@@ -46,5 +46,5 @@ endif()
 
 string(REPLACE ";" "\n" CMAKE_INSTALL_MANIFEST_CONTENT
        "${CMAKE_INSTALL_MANIFEST_FILES}")
-file(WRITE "/home/pi/git/piethernet/build/${CMAKE_INSTALL_MANIFEST}"
+file(WRITE "/home/josh/GitRepos/piethernet/build/${CMAKE_INSTALL_MANIFEST}"
      "${CMAKE_INSTALL_MANIFEST_CONTENT}")
