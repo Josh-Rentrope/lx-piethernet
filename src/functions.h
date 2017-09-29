@@ -13,11 +13,11 @@
 #include <opencv2/imgproc/imgproc.hpp>
 
 #include <iostream>
-#include <sys/socket.h> 
+#include <sys/socket.h>
 #include <arpa/inet.h>
 #include <sys/ioctl.h>
 #include <net/if.h>
-#include <unistd.h> 
+#include <unistd.h>
 #include <string.h>
 
 //Declarations
@@ -55,7 +55,7 @@ std::string findIP(int mode = 0, bool verbose = false){
 ///Finding the other IP with arp
 std::string findOtherIP(bool verbose = false){
   FILE *lsofFile_p;
-  //We need some way to ping 
+  //We need some way to ping
   //FILE *lsofFile_p = popen( "nmap -T5 -sP 192.168.0-255.0-255/24","r" );
   //pclose( lsofFile_p);
   lsofFile_p = popen("arp -a -i eth0", "r");
@@ -130,13 +130,13 @@ void transmitter(int* socketD, std::string frame){
 int setupListener(int portNumber, int* socketD){
             int         localSocket,
                         remoteSocket,
-                        port = portNumber;                               
+                        port = portNumber;
 
     struct  sockaddr_in localAddr,
                         remoteAddr;
     int addrLen = sizeof(struct sockaddr_in);
 
-       
+
     //if (argc == 2) port = atoi(argv[1]);
     ///Socket Definitions
     localSocket = socket(AF_INET , SOCK_STREAM , 0);
@@ -145,7 +145,7 @@ int setupListener(int portNumber, int* socketD){
 
     if (localSocket == -1){
          perror("socket() call failed!!");
-    }    
+    }
 
     localAddr.sin_family = AF_INET;
     localAddr.sin_addr.s_addr = INADDR_ANY;
@@ -154,19 +154,17 @@ int setupListener(int portNumber, int* socketD){
     if( bind(localSocket,(struct sockaddr *)&localAddr , sizeof(localAddr)) < 0) {
          perror("Can't bind() socket");
     }
-    
+
     ///Listening
     listen(localSocket , 3);
-    
+
     std::cout <<  "Waiting for connections...\n"
               <<  "Server Port:" << port << std::endl;
-    *socketD = accept(localSocket, (struct sockaddr *)&remoteAddr, (socklen_t*)&addrLen);  
+    *socketD = accept(localSocket, (struct sockaddr *)&remoteAddr, (socklen_t*)&addrLen);
     if (*socketD < 0) {
        perror("accept failed!");
        exit(1);
-    } 
+    }
     std::cout << "Connection accepted" << std::endl;
     return localSocket;
 }
-
-

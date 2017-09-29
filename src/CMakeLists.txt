@@ -1,8 +1,0 @@
-#find_library(MGL mgl PATHS /usr/local/lib)
-find_package( OpenCV REQUIRED )
-set( CUDA_USE_STATIC_CUDA_RUNTIME OFF)
-ADD_EXECUTABLE( piEther main.cpp functions.h)
-include_directories( ${OpenCV_INCLUDE_DIRS} )
-TARGET_LINK_LIBRARIES( piEther ${OpenCV_LIBS} )
-#target_link_libraries( piEther ${MGL})
-target_link_libraries( piEther ${CMAKE_THREAD_LIBS_INIT} )

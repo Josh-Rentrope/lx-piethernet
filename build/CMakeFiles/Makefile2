@@ -54,63 +54,82 @@ RM = /usr/bin/cmake -E remove -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = /home/josh/GitRepos/piethernet
+CMAKE_SOURCE_DIR = /home/aiguy110/projects/piethernet
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = /home/josh/GitRepos/piethernet/build
+CMAKE_BINARY_DIR = /home/aiguy110/projects/piethernet/build
 
 #=============================================================================
-# Directory level rules for directory src
-
-# Convenience name for "all" pass in the directory.
-src/all: src/CMakeFiles/piEther.dir/all
-
-.PHONY : src/all
-
-# Convenience name for "clean" pass in the directory.
-src/clean: src/CMakeFiles/piEther.dir/clean
-
-.PHONY : src/clean
-
-# Convenience name for "preinstall" pass in the directory.
-src/preinstall:
-
-.PHONY : src/preinstall
-
-#=============================================================================
-# Target rules for target src/CMakeFiles/piEther.dir
+# Target rules for target CMakeFiles/remote_viewer.dir
 
 # All Build rule for target.
-src/CMakeFiles/piEther.dir/all:
-	$(MAKE) -f src/CMakeFiles/piEther.dir/build.make src/CMakeFiles/piEther.dir/depend
-	$(MAKE) -f src/CMakeFiles/piEther.dir/build.make src/CMakeFiles/piEther.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir=/home/josh/GitRepos/piethernet/build/CMakeFiles --progress-num=1,2 "Built target piEther"
-.PHONY : src/CMakeFiles/piEther.dir/all
+CMakeFiles/remote_viewer.dir/all:
+	$(MAKE) -f CMakeFiles/remote_viewer.dir/build.make CMakeFiles/remote_viewer.dir/depend
+	$(MAKE) -f CMakeFiles/remote_viewer.dir/build.make CMakeFiles/remote_viewer.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir=/home/aiguy110/projects/piethernet/build/CMakeFiles --progress-num=3,4 "Built target remote_viewer"
+.PHONY : CMakeFiles/remote_viewer.dir/all
 
 # Include target in all.
-all: src/CMakeFiles/piEther.dir/all
+all: CMakeFiles/remote_viewer.dir/all
 
 .PHONY : all
 
 # Build rule for subdir invocation for target.
-src/CMakeFiles/piEther.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/josh/GitRepos/piethernet/build/CMakeFiles 2
-	$(MAKE) -f CMakeFiles/Makefile2 src/CMakeFiles/piEther.dir/all
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/josh/GitRepos/piethernet/build/CMakeFiles 0
-.PHONY : src/CMakeFiles/piEther.dir/rule
+CMakeFiles/remote_viewer.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/aiguy110/projects/piethernet/build/CMakeFiles 2
+	$(MAKE) -f CMakeFiles/Makefile2 CMakeFiles/remote_viewer.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/aiguy110/projects/piethernet/build/CMakeFiles 0
+.PHONY : CMakeFiles/remote_viewer.dir/rule
 
 # Convenience name for target.
-piEther: src/CMakeFiles/piEther.dir/rule
+remote_viewer: CMakeFiles/remote_viewer.dir/rule
 
-.PHONY : piEther
-
-# clean rule for target.
-src/CMakeFiles/piEther.dir/clean:
-	$(MAKE) -f src/CMakeFiles/piEther.dir/build.make src/CMakeFiles/piEther.dir/clean
-.PHONY : src/CMakeFiles/piEther.dir/clean
+.PHONY : remote_viewer
 
 # clean rule for target.
-clean: src/CMakeFiles/piEther.dir/clean
+CMakeFiles/remote_viewer.dir/clean:
+	$(MAKE) -f CMakeFiles/remote_viewer.dir/build.make CMakeFiles/remote_viewer.dir/clean
+.PHONY : CMakeFiles/remote_viewer.dir/clean
+
+# clean rule for target.
+clean: CMakeFiles/remote_viewer.dir/clean
+
+.PHONY : clean
+
+#=============================================================================
+# Target rules for target CMakeFiles/lx1-b.dir
+
+# All Build rule for target.
+CMakeFiles/lx1-b.dir/all:
+	$(MAKE) -f CMakeFiles/lx1-b.dir/build.make CMakeFiles/lx1-b.dir/depend
+	$(MAKE) -f CMakeFiles/lx1-b.dir/build.make CMakeFiles/lx1-b.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir=/home/aiguy110/projects/piethernet/build/CMakeFiles --progress-num=1,2 "Built target lx1-b"
+.PHONY : CMakeFiles/lx1-b.dir/all
+
+# Include target in all.
+all: CMakeFiles/lx1-b.dir/all
+
+.PHONY : all
+
+# Build rule for subdir invocation for target.
+CMakeFiles/lx1-b.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/aiguy110/projects/piethernet/build/CMakeFiles 2
+	$(MAKE) -f CMakeFiles/Makefile2 CMakeFiles/lx1-b.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/aiguy110/projects/piethernet/build/CMakeFiles 0
+.PHONY : CMakeFiles/lx1-b.dir/rule
+
+# Convenience name for target.
+lx1-b: CMakeFiles/lx1-b.dir/rule
+
+.PHONY : lx1-b
+
+# clean rule for target.
+CMakeFiles/lx1-b.dir/clean:
+	$(MAKE) -f CMakeFiles/lx1-b.dir/build.make CMakeFiles/lx1-b.dir/clean
+.PHONY : CMakeFiles/lx1-b.dir/clean
+
+# clean rule for target.
+clean: CMakeFiles/lx1-b.dir/clean
 
 .PHONY : clean
 

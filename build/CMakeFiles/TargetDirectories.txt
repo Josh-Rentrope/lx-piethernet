@@ -1,5 +1,4 @@
-/home/josh/GitRepos/piethernet/build/CMakeFiles/edit_cache.dir
-/home/josh/GitRepos/piethernet/build/CMakeFiles/rebuild_cache.dir
-/home/josh/GitRepos/piethernet/build/src/CMakeFiles/edit_cache.dir
-/home/josh/GitRepos/piethernet/build/src/CMakeFiles/rebuild_cache.dir
-/home/josh/GitRepos/piethernet/build/src/CMakeFiles/piEther.dir
+/home/aiguy110/projects/piethernet/build/CMakeFiles/rebuild_cache.dir
+/home/aiguy110/projects/piethernet/build/CMakeFiles/edit_cache.dir
+/home/aiguy110/projects/piethernet/build/CMakeFiles/remote_viewer.dir
+/home/aiguy110/projects/piethernet/build/CMakeFiles/lx1-b.dir

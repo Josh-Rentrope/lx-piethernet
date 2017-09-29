@@ -48,24 +48,13 @@ RM = /usr/bin/cmake -E remove -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = /home/josh/GitRepos/piethernet
+CMAKE_SOURCE_DIR = /home/aiguy110/projects/piethernet
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = /home/josh/GitRepos/piethernet/build
+CMAKE_BINARY_DIR = /home/aiguy110/projects/piethernet/build
 
 #=============================================================================
 # Targets provided globally by CMake.
-
-# Special rule for the target edit_cache
-edit_cache:
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --cyan "Running CMake cache editor..."
-	/usr/bin/cmake-gui -H$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR)
-.PHONY : edit_cache
-
-# Special rule for the target edit_cache
-edit_cache/fast: edit_cache
-
-.PHONY : edit_cache/fast
 
 # Special rule for the target rebuild_cache
 rebuild_cache:
@@ -78,11 +67,22 @@ rebuild_cache/fast: rebuild_cache
 
 .PHONY : rebuild_cache/fast
 
+# Special rule for the target edit_cache
+edit_cache:
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --cyan "Running CMake cache editor..."
+	/usr/bin/ccmake -H$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR)
+.PHONY : edit_cache
+
+# Special rule for the target edit_cache
+edit_cache/fast: edit_cache
+
+.PHONY : edit_cache/fast
+
 # The main all target
 all: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/josh/GitRepos/piethernet/build/CMakeFiles /home/josh/GitRepos/piethernet/build/CMakeFiles/progress.marks
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/aiguy110/projects/piethernet/build/CMakeFiles /home/aiguy110/projects/piethernet/build/CMakeFiles/progress.marks
 	$(MAKE) -f CMakeFiles/Makefile2 all
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/josh/GitRepos/piethernet/build/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/aiguy110/projects/piethernet/build/CMakeFiles 0
 .PHONY : all
 
 # The main clean target
@@ -111,17 +111,84 @@ depend:
 .PHONY : depend
 
 #=============================================================================
-# Target rules for targets named piEther
+# Target rules for targets named remote_viewer
 
 # Build rule for target.
-piEther: cmake_check_build_system
-	$(MAKE) -f CMakeFiles/Makefile2 piEther
-.PHONY : piEther
+remote_viewer: cmake_check_build_system
+	$(MAKE) -f CMakeFiles/Makefile2 remote_viewer
+.PHONY : remote_viewer
 
 # fast build rule for target.
-piEther/fast:
-	$(MAKE) -f src/CMakeFiles/piEther.dir/build.make src/CMakeFiles/piEther.dir/build
-.PHONY : piEther/fast
+remote_viewer/fast:
+	$(MAKE) -f CMakeFiles/remote_viewer.dir/build.make CMakeFiles/remote_viewer.dir/build
+.PHONY : remote_viewer/fast
+
+#=============================================================================
+# Target rules for targets named lx1-b
+
+# Build rule for target.
+lx1-b: cmake_check_build_system
+	$(MAKE) -f CMakeFiles/Makefile2 lx1-b
+.PHONY : lx1-b
+
+# fast build rule for target.
+lx1-b/fast:
+	$(MAKE) -f CMakeFiles/lx1-b.dir/build.make CMakeFiles/lx1-b.dir/build
+.PHONY : lx1-b/fast
+
+src/receiver.o: src/receiver.cpp.o
+
+.PHONY : src/receiver.o
+
+# target to build an object file
+src/receiver.cpp.o:
+	$(MAKE) -f CMakeFiles/remote_viewer.dir/build.make CMakeFiles/remote_viewer.dir/src/receiver.cpp.o
+.PHONY : src/receiver.cpp.o
+
+src/receiver.i: src/receiver.cpp.i
+
+.PHONY : src/receiver.i
+
+# target to preprocess a source file
+src/receiver.cpp.i:
+	$(MAKE) -f CMakeFiles/remote_viewer.dir/build.make CMakeFiles/remote_viewer.dir/src/receiver.cpp.i
+.PHONY : src/receiver.cpp.i
+
+src/receiver.s: src/receiver.cpp.s
+
+.PHONY : src/receiver.s
+
+# target to generate assembly for a file
+src/receiver.cpp.s:
+	$(MAKE) -f CMakeFiles/remote_viewer.dir/build.make CMakeFiles/remote_viewer.dir/src/receiver.cpp.s
+.PHONY : src/receiver.cpp.s
+
+src/sender.o: src/sender.cpp.o
+
+.PHONY : src/sender.o
+
+# target to build an object file
+src/sender.cpp.o:
+	$(MAKE) -f CMakeFiles/lx1-b.dir/build.make CMakeFiles/lx1-b.dir/src/sender.cpp.o
+.PHONY : src/sender.cpp.o
+
+src/sender.i: src/sender.cpp.i
+
+.PHONY : src/sender.i
+
+# target to preprocess a source file
+src/sender.cpp.i:
+	$(MAKE) -f CMakeFiles/lx1-b.dir/build.make CMakeFiles/lx1-b.dir/src/sender.cpp.i
+.PHONY : src/sender.cpp.i
+
+src/sender.s: src/sender.cpp.s
+
+.PHONY : src/sender.s
+
+# target to generate assembly for a file
+src/sender.cpp.s:
+	$(MAKE) -f CMakeFiles/lx1-b.dir/build.make CMakeFiles/lx1-b.dir/src/sender.cpp.s
+.PHONY : src/sender.cpp.s
 
 # Help Target
 help:
@@ -129,9 +196,16 @@ help:
 	@echo "... all (the default if no target is provided)"
 	@echo "... clean"
 	@echo "... depend"
-	@echo "... edit_cache"
 	@echo "... rebuild_cache"
-	@echo "... piEther"
+	@echo "... edit_cache"
+	@echo "... remote_viewer"
+	@echo "... lx1-b"
+	@echo "... src/receiver.o"
+	@echo "... src/receiver.i"
+	@echo "... src/receiver.s"
+	@echo "... src/sender.o"
+	@echo "... src/sender.i"
+	@echo "... src/sender.s"
 .PHONY : help
 
 
