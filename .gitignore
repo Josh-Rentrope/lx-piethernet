@@ -1,2 +1,5 @@
 CMakeCache.*
 build
+
+# Ignore data directory (added by migration script)
+data/
